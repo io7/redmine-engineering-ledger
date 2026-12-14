@@ -13,35 +13,71 @@
    ============================================================ */
 
 :root {
+  /* Light by default; the dark palette at the end of this file takes over
+     when the operating system asks for dark (prefers-color-scheme). */
+  color-scheme: light dark;
+
+  /* chrome: account bar, header, main menu */
   --ink:        #1b1e24;
+  --ink-hi:     #21252d;  /* header gradient top */
+  --ink-deep:   #14161b;  /* account bar */
+  --ink-deep-line: #0c0d11;
+  --ink-edge:   #0e1014;  /* header bottom edge */
   --ink-soft:   #23272f;
   --ink-line:   #353b45;
   --ink-text:   #c9ccd2;
 
+  /* surfaces */
   --paper:      #f4f1ea;
   --paper-2:    #efeae0;
   --card:       #ffffff;
+  --surface-2:  #faf8f3;  /* zebra rows, idle editor tabs */
+  --panel:      #fbfaf6;  /* boxes and issue details inside a card */
+  --thead:      #f0ece3;
+  --field:      #ffffff;
+  --button:     #ffffff;
+  --button-hover: #faf8f3;
 
   --line:       #e7e1d6;
   --line-2:     #d8d1c3;
 
+  /* text */
+  --heading:    #1b1e24;
   --text:       #23262c;
   --text-2:     #4a4e56;
   --muted:      #797d85;
   --faint:      #a7a294;
 
-  --accent:     #15727d;  /* petrol — interaction */
+  --accent:     #15727d;  /* petrol — interaction (text, links) */
   --accent-d:   #0d5a63;
   --accent-tint:#e7f0f0;
+  --accent-line:#cfe2e2;
+  --accent-fill:#15727d;  /* petrol — filled controls under white text */
+  --accent-fill-hover: #0d5a63;
+  --accent-fill-line:  #0d5a63;
+  --on-accent:  #ffffff;
+  --focus-ring: #e7f0f0;
+  --progress-done: #8fc0c6;
+  --selection:  rgba(21,114,125,.18);
 
   --warm:       #c2581f;  /* rust — identity / emphasis */
   --warm-d:     #9f4417;
+  --warm-edge:  #9f4417;  /* outline of the header mark */
   --warm-tint:  #f8ebe1;
+  --warm-line:  #ecc9b2;
+  --warm-line-soft: #efd5c4;
 
   --ok:         #3f7d46;
   --ok-tint:    #e9f1e8;
+  --ok-line:    #bcd9bd;
+  --ok-text:    #2c5e33;
   --danger:     #b23b2e;
   --danger-tint:#f7e7e4;
+  --danger-line:#e6b7b0;
+  --danger-text:#8f2c22;
+
+  --glow-warm:  rgba(194,88,31,.035);
+  --glow-accent:rgba(21,114,125,.04);
 
   --radius:     5px;
   --shadow-sm:  0 1px 2px rgba(22,24,28,.06);
@@ -61,8 +97,8 @@ body.theme-Engineering-ledger #wrapper {
   background: var(--paper);
   /* faint paper tone, no grain png */
   background-image:
-    radial-gradient(120% 80% at 100% 0%, rgba(194,88,31,.035), transparent 55%),
-    radial-gradient(100% 70% at 0% 0%, rgba(21,114,125,.04), transparent 50%);
+    radial-gradient(120% 80% at 100% 0%, var(--glow-warm), transparent 55%),
+    radial-gradient(100% 70% at 0% 0%, var(--glow-accent), transparent 50%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -73,7 +109,7 @@ body.theme-Engineering-ledger #main { background: transparent; margin: 0; }
 body.theme-Engineering-ledger h1, body.theme-Engineering-ledger h2, body.theme-Engineering-ledger h3,
 body.theme-Engineering-ledger h4, body.theme-Engineering-ledger h5 {
   font-family: var(--sans);
-  color: var(--ink);
+  color: var(--heading);
   font-weight: 600;
   letter-spacing: -.012em;
 }
@@ -98,8 +134,8 @@ body.theme-Engineering-ledger code, body.theme-Engineering-ledger pre, body.them
 
 /* ---------- top account bar ---------- */
 body.theme-Engineering-ledger #top-menu {
-  background: #14161b;
-  border-bottom: 1px solid #0c0d11;
+  background: var(--ink-deep);
+  border-bottom: 1px solid var(--ink-deep-line);
   padding: 6px 18px;
   font-family: var(--mono);
   font-size: 11px;
@@ -114,8 +150,8 @@ body.theme-Engineering-ledger #top-menu #loggedas { color: #6f747e; }
 /* ---------- header / wordmark ---------- */
 body.theme-Engineering-ledger #header {
   background: var(--ink);
-  background-image: linear-gradient(180deg, #21252d, var(--ink));
-  border-bottom: 1px solid #0e1014;
+  background-image: linear-gradient(180deg, var(--ink-hi), var(--ink));
+  border-bottom: 1px solid var(--ink-edge);
   box-shadow: inset 0 -1px 0 rgba(255,255,255,.03);
   min-height: auto;
   padding: 18px 20px 16px 22px;
@@ -142,7 +178,7 @@ body.theme-Engineering-ledger #header h1::before { /* the io7 mark */
   content: ""; position: absolute; left: 0; top: 50%;
   width: 15px; height: 15px; transform: translateY(-50%) rotate(45deg);
   background: var(--warm);
-  box-shadow: inset 0 0 0 3px var(--ink), 0 0 0 1px var(--warm-d);
+  box-shadow: inset 0 0 0 3px var(--ink), 0 0 0 1px var(--warm-edge);
   border-radius: 2px;
 }
 body.theme-Engineering-ledger #header h1 a { color: inherit; }
@@ -245,7 +281,7 @@ body.theme-Engineering-ledger #sidebar {
   font-size: 12px;
 }
 body.theme-Engineering-ledger #sidebar h3 {
-  color: var(--ink);
+  color: var(--heading);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: .07em;
@@ -264,7 +300,7 @@ body.theme-Engineering-ledger .controller-projects.action-index #content h2 {
   border: 0 !important;
   border-bottom: 1px solid var(--line) !important;
   border-radius: 0 !important;
-  color: var(--ink) !important;
+  color: var(--heading) !important;
   text-shadow: none !important;
   letter-spacing: -.015em !important;
   font-size: 20px;
@@ -304,7 +340,7 @@ body.theme-Engineering-ledger #content > .contextual {
 /* ---------- tables (the workhorse) ---------- */
 body.theme-Engineering-ledger table.list { border: 1px solid var(--line); border-radius: var(--radius); border-collapse: separate; border-spacing: 0; overflow: hidden; }
 body.theme-Engineering-ledger table.list thead th {
-  background: #f0ece3;
+  background: var(--thead);
   border: 0; border-bottom: 1px solid var(--line-2);
   color: var(--text-2);
   font-family: var(--sans);
@@ -316,7 +352,7 @@ body.theme-Engineering-ledger table.list thead th {
 body.theme-Engineering-ledger table.list thead th a, body.theme-Engineering-ledger table.list thead th a:link { color: var(--text-2); }
 body.theme-Engineering-ledger table.list tbody td { border: 0; border-bottom: 1px solid var(--line); padding: 7px 10px; }
 body.theme-Engineering-ledger table.list tbody tr { background: var(--card); }
-body.theme-Engineering-ledger table.list tbody tr.odd { background: #faf8f3; }
+body.theme-Engineering-ledger table.list tbody tr.odd { background: var(--surface-2); }
 body.theme-Engineering-ledger table.list tbody tr:hover,
 body.theme-Engineering-ledger table.list tbody tr:hover td { background: var(--accent-tint); }
 body.theme-Engineering-ledger table.list tbody tr.issue a { color: var(--accent); }
@@ -325,7 +361,7 @@ body.theme-Engineering-ledger tr.issue.closed a, body.theme-Engineering-ledger .
 /* priority emphasis — recolored to the system */
 body.theme-Engineering-ledger tr.priority-7, body.theme-Engineering-ledger tr.priority-5,
 body.theme-Engineering-ledger tr.priority-7.odd, body.theme-Engineering-ledger tr.priority-5.odd { background: var(--warm-tint) !important; }
-body.theme-Engineering-ledger tr.priority-7 td, body.theme-Engineering-ledger tr.priority-5 td { border-bottom-color: #efd5c4 !important; }
+body.theme-Engineering-ledger tr.priority-7 td, body.theme-Engineering-ledger tr.priority-5 td { border-bottom-color: var(--warm-line-soft) !important; }
 body.theme-Engineering-ledger tr.priority-7 a, body.theme-Engineering-ledger tr.priority-7 td, body.theme-Engineering-ledger tr.priority-5 a { color: var(--warm-d) !important; }
 body.theme-Engineering-ledger tr.priority-3, body.theme-Engineering-ledger tr.priority-3.odd { background: var(--accent-tint) !important; }
 body.theme-Engineering-ledger tr.priority-1 { color: var(--muted); }
@@ -333,19 +369,19 @@ body.theme-Engineering-ledger tr.priority-1 { color: var(--muted); }
 /* ---------- boxes / fieldsets ---------- */
 body.theme-Engineering-ledger .box,
 body.theme-Engineering-ledger fieldset.box {
-  background: #fbfaf6;
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: none;
   padding: 16px 18px;
 }
 body.theme-Engineering-ledger fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 16px 14px; }
-body.theme-Engineering-ledger legend { color: var(--ink); font-weight: 600; padding: 0 6px; }
+body.theme-Engineering-ledger legend { color: var(--heading); font-weight: 600; padding: 0 6px; }
 
 /* ---------- issue detail ---------- */
 body.theme-Engineering-ledger .issue { border-radius: var(--radius); }
 body.theme-Engineering-ledger .issue.details {
-  background: #fbfaf6 !important;
+  background: var(--panel) !important;
   border: 1px solid var(--line) !important;
   border-left: 3px solid var(--warm) !important;
   border-radius: var(--radius);
@@ -357,7 +393,7 @@ body.theme-Engineering-ledger .issue .attributes .attribute .label { color: var(
 body.theme-Engineering-ledger .issue .attributes .attribute .value { color: var(--text); }
 body.theme-Engineering-ledger span.badge, body.theme-Engineering-ledger .badge {
   background: var(--accent-tint); color: var(--accent-d);
-  border: 1px solid #cfe2e2; border-radius: 999px;
+  border: 1px solid var(--accent-line); border-radius: 999px;
   padding: 1px 9px; font-family: var(--mono); font-size: 11px; font-weight: 500;
 }
 
@@ -382,15 +418,15 @@ body.theme-Engineering-ledger div.journal .journal-info a.user + abbr { margin-l
 
 /* progress bars */
 body.theme-Engineering-ledger table.progress { border: 1px solid var(--line-2); border-radius: 3px; height: 1em; }
-body.theme-Engineering-ledger table.progress td.closed { background: var(--accent); }
-body.theme-Engineering-ledger table.progress td.done { background: #8fc0c6; }
-body.theme-Engineering-ledger table.progress td.todo { background: #efeae0; }
+body.theme-Engineering-ledger table.progress td.closed { background: var(--accent-fill); }
+body.theme-Engineering-ledger table.progress td.done { background: var(--progress-done); }
+body.theme-Engineering-ledger table.progress td.todo { background: var(--paper-2); }
 
 /* ---------- forms & fields ---------- */
 body.theme-Engineering-ledger input[type="text"], body.theme-Engineering-ledger input[type="password"],
 body.theme-Engineering-ledger input[type="email"], body.theme-Engineering-ledger input[type="number"],
 body.theme-Engineering-ledger textarea, body.theme-Engineering-ledger select {
-  background: #fff;
+  background: var(--field);
   border: 1px solid var(--line-2);
   border-radius: 4px;
   padding: 6px 9px;
@@ -413,7 +449,7 @@ body.theme-Engineering-ledger select[multiple] { background-image: none; padding
 body.theme-Engineering-ledger input[type="text"]:focus, body.theme-Engineering-ledger input[type="password"]:focus,
 body.theme-Engineering-ledger textarea:focus, body.theme-Engineering-ledger select:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-tint);
+  box-shadow: 0 0 0 3px var(--focus-ring);
   outline: none;
 }
 body.theme-Engineering-ledger label { color: var(--text-2); font-weight: 500; }
@@ -431,7 +467,7 @@ body.theme-Engineering-ledger .jstEditor textarea {
 /* buttons */
 body.theme-Engineering-ledger input[type="submit"], body.theme-Engineering-ledger button,
 body.theme-Engineering-ledger a.button, body.theme-Engineering-ledger .buttons input[type="submit"] {
-  background-color: #fff;
+  background-color: var(--button);
   border: 1px solid var(--line-2);
   border-radius: 5px;
   color: var(--text);
@@ -442,18 +478,18 @@ body.theme-Engineering-ledger a.button, body.theme-Engineering-ledger .buttons i
   transition: background .14s ease, border-color .14s ease, transform .04s ease;
 }
 body.theme-Engineering-ledger input[type="submit"]:hover, body.theme-Engineering-ledger a.button:hover, body.theme-Engineering-ledger button:hover {
-  background-color: #faf8f3; border-color: var(--faint); text-decoration: none;
+  background-color: var(--button-hover); border-color: var(--faint); text-decoration: none;
 }
 body.theme-Engineering-ledger input[type="submit"]:active { transform: translateY(1px); }
 /* primary submit */
 body.theme-Engineering-ledger input[name="commit"], body.theme-Engineering-ledger input.button-positive,
 body.theme-Engineering-ledger p.buttons input[type="submit"]:first-of-type {
-  background-color: var(--accent);
-  border-color: var(--accent-d);
-  color: #fff;
+  background-color: var(--accent-fill);
+  border-color: var(--accent-fill-line);
+  color: var(--on-accent);
   box-shadow: var(--shadow-sm);
 }
-body.theme-Engineering-ledger input[name="commit"]:hover { background-color: var(--accent-d); }
+body.theme-Engineering-ledger input[name="commit"]:hover { background-color: var(--accent-fill-hover); }
 
 /* jstoolbar (rich-text editor toolbar) buttons use background-image sprite icons —
    our generic button chrome (white bg + border + padding) painted over the icons,
@@ -474,7 +510,7 @@ body.theme-Engineering-ledger .jstElements button:hover,
 body.theme-Engineering-ledger .jstTabs button:hover,
 body.theme-Engineering-ledger .tab-elements button:hover {
   background-color: var(--accent-tint);
-  border-color: #cfe2e2;
+  border-color: var(--accent-line);
 }
 /* Edit / Preview tabs on the editor */
 body.theme-Engineering-ledger .jstTabs .tab-edit,
@@ -482,21 +518,21 @@ body.theme-Engineering-ledger .jstTabs .tab-preview {
   border: 1px solid var(--line);
   border-bottom: 0;
   border-radius: 4px 4px 0 0;
-  background: #faf8f3;
+  background: var(--surface-2);
   color: var(--text-2);
   padding: 5px 12px;
 }
 body.theme-Engineering-ledger .jstTabs .tab-edit.selected,
 body.theme-Engineering-ledger .jstTabs .tab-preview.selected {
   background: var(--card);
-  color: var(--ink);
+  color: var(--heading);
   font-weight: 600;
 }
 
 /* ---------- query Options panel (Columns / group / totals) ---------- */
 body.theme-Engineering-ledger fieldset#options,
 body.theme-Engineering-ledger fieldset.collapsible {
-  background: #fbfaf6;
+  background: var(--panel);
 }
 body.theme-Engineering-ledger #options h4 {
   font-size: 11px; text-transform: uppercase; letter-spacing: .05em;
@@ -524,7 +560,7 @@ body.theme-Engineering-ledger #options .buttons button {
 }
 body.theme-Engineering-ledger .columns button:hover,
 body.theme-Engineering-ledger #options .buttons button:hover {
-  background: var(--accent-tint); border-color: #cfe2e2;
+  background: var(--accent-tint); border-color: var(--accent-line);
 }
 body.theme-Engineering-ledger #options p { margin: 8px 0; }
 body.theme-Engineering-ledger #options label { color: var(--text-2); }
@@ -544,9 +580,9 @@ body.theme-Engineering-ledger div.flash > svg.icon-svg {
 body.theme-Engineering-ledger div.flash.notice > svg.icon-svg { color: var(--ok); }
 body.theme-Engineering-ledger div.flash.error  > svg.icon-svg { color: var(--danger); }
 body.theme-Engineering-ledger div.flash.warning > svg.icon-svg { color: var(--warm-d); }
-body.theme-Engineering-ledger div.flash.notice { background: var(--ok-tint); border-color: #bcd9bd; color: #2c5e33; }
-body.theme-Engineering-ledger div.flash.error  { background: var(--danger-tint); border-color: #e6b7b0; color: #8f2c22; }
-body.theme-Engineering-ledger div.flash.warning { background: var(--warm-tint); border-color: #ecc9b2; color: var(--warm-d); }
+body.theme-Engineering-ledger div.flash.notice { background: var(--ok-tint); border-color: var(--ok-line); color: var(--ok-text); }
+body.theme-Engineering-ledger div.flash.error  { background: var(--danger-tint); border-color: var(--danger-line); color: var(--danger-text); }
+body.theme-Engineering-ledger div.flash.warning { background: var(--warm-tint); border-color: var(--warm-line); color: var(--warm-d); }
 
 /* ---------- login ---------- */
 body.theme-Engineering-ledger.controller-account.action-login #content,
@@ -572,12 +608,12 @@ body.theme-Engineering-ledger #login-form input#password {
   border: 1px solid var(--line-2); border-radius: 5px;
 }
 body.theme-Engineering-ledger #login-form input#username:focus,
-body.theme-Engineering-ledger #login-form input#password:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-tint); }
+body.theme-Engineering-ledger #login-form input#password:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
 body.theme-Engineering-ledger #login-form input[type="submit"] {
-  background: var(--accent); border-color: var(--accent-d); color: #fff;
+  background: var(--accent-fill); border-color: var(--accent-fill-line); color: var(--on-accent);
   width: 100%; padding: 10px; font-size: 14px; font-weight: 600; margin-top: 4px;
 }
-body.theme-Engineering-ledger #login-form input[type="submit"]:hover { background: var(--accent-d); }
+body.theme-Engineering-ledger #login-form input[type="submit"]:hover { background: var(--accent-fill-hover); }
 
 /* ---------- footer ---------- */
 body.theme-Engineering-ledger #footer {
@@ -592,12 +628,12 @@ body.theme-Engineering-ledger #footer a { color: var(--muted); }
 
 /* ---------- misc polish ---------- */
 body.theme-Engineering-ledger .tabs ul { border-bottom: 1px solid var(--line); }
-body.theme-Engineering-ledger .tabs a.selected { border: 1px solid var(--line); border-bottom-color: #fff; border-radius: 5px 5px 0 0; color: var(--ink); }
-body.theme-Engineering-ledger .pagination .current { background: var(--accent); color: #fff; border-radius: 3px; padding: 1px 7px; }
+body.theme-Engineering-ledger .tabs a.selected { border: 1px solid var(--line); border-bottom-color: var(--card); border-radius: 5px 5px 0 0; color: var(--heading); }
+body.theme-Engineering-ledger .pagination .current { background: var(--accent-fill); color: var(--on-accent); border-radius: 3px; padding: 1px 7px; }
 body.theme-Engineering-ledger .pagination a { border-radius: 3px; }
 body.theme-Engineering-ledger hr { border: 0; border-top: 1px solid var(--line); }
 body.theme-Engineering-ledger a.icon::before { opacity: .8; }
-body.theme-Engineering-ledger ::selection { background: rgba(21,114,125,.18); }
+body.theme-Engineering-ledger ::selection { background: var(--selection); }
 
 /* ============================================================
    Alignment & contrast pass — 2026-06-01
@@ -649,10 +685,519 @@ body.theme-Engineering-ledger table.list tr.context-menu-selection,
 body.theme-Engineering-ledger table.list tr.context-menu-selection td,
 body.theme-Engineering-ledger table.list tr.context-menu-selection:hover,
 body.theme-Engineering-ledger table.list tr.context-menu-selection:hover td {
-  background: var(--accent) !important;
-  color: #fff !important;
+  background: var(--accent-fill) !important;
+  color: var(--on-accent) !important;
 }
 body.theme-Engineering-ledger table.list tr.context-menu-selection a,
 body.theme-Engineering-ledger table.list tr.context-menu-selection a:hover,
-body.theme-Engineering-ledger table.list tr.context-menu-selection td a { color: #fff !important; }
-body.theme-Engineering-ledger table.list tr.context-menu-selection svg.icon-svg { stroke: #fff !important; }
+body.theme-Engineering-ledger table.list tr.context-menu-selection td a { color: var(--on-accent) !important; }
+body.theme-Engineering-ledger table.list tr.context-menu-selection svg.icon-svg { stroke: var(--on-accent) !important; }
+
+/* ============================================================
+   Dark mode — follows the operating system setting
+   (prefers-color-scheme). Screen only, so printing stays light.
+
+   Same identity at night: the ink chrome sits darkest, the paper
+   becomes warm carbon, cards rise by lightness, petrol lightens
+   for links and stays deep for filled controls, rust keeps the
+   signature. Part 1 remaps the tokens; part 2 covers the stock
+   Redmine surfaces the light theme never needed to touch
+   (dropdowns, tabs, wiki code, calendar, gantt, diffs, jQuery UI).
+   ============================================================ */
+@media screen and (prefers-color-scheme: dark) {
+
+  /* ---------- part 1: palette ---------- */
+  :root {
+    --ink:        #101317;
+    --ink-hi:     #161a1f;
+    --ink-deep:   #0a0b0e;
+    --ink-deep-line: #050608;
+    --ink-edge:   #07080a;
+    --ink-soft:   #191c21;
+    --ink-line:   #2a2e35;
+
+    --paper:      #161512;
+    --paper-2:    #302d2a;
+    --card:       #1f1e1b;
+    --surface-2:  #23211e;
+    --panel:      #1b1917;
+    --thead:      #1a1816;
+    --field:      #191715;
+    --button:     #292724;
+    --button-hover: #312f2b;
+    --raised:     #272522;  /* popovers: dropdowns, context menu, tooltips */
+    --code-bg:    #171614;
+
+    --line:       #34312d;
+    --line-2:     #47433e;
+
+    --heading:    #f3f0ea;
+    --text:       #e2dfd9;
+    --text-2:     #c4c0ba;
+    --muted:      #9e9b94;
+    --faint:      #77746e;
+    --icon:       #bab7b0;
+
+    --accent:     #76c7d0;
+    --accent-d:   #a1e1e9;
+    --accent-tint:#153235;
+    --accent-line:#22565b;
+    --accent-fill:#15727d;
+    --accent-fill-hover: #177b85;
+    --accent-fill-line:  #2b8f9a;
+    --on-accent:  #ffffff;
+    --focus-ring: rgba(118,199,208,.22);
+    --progress-done: #1c565d;
+    --selection:  rgba(118,199,208,.30);
+
+    --warm:       #d46a34;
+    --warm-d:     #eda983;
+    --warm-tint:  #38251a;
+    --warm-line:  #68432f;
+    --warm-line-soft: #4f3426;
+
+    --ok:         #84c485;
+    --ok-tint:    #1e2e1e;
+    --ok-line:    #385638;
+    --ok-text:    #b1dfb1;
+    --danger:     #e8796c;
+    --danger-tint:#3c201c;
+    --danger-line:#763d37;
+    --danger-text:#fbbcb3;
+
+    --glow-warm:  rgba(212,106,52,.05);
+    --glow-accent:rgba(118,199,208,.035);
+
+    --shadow-sm:  0 1px 2px rgba(0,0,0,.35);
+    --shadow-md:  0 12px 32px -12px rgba(0,0,0,.75);
+  }
+
+  html { scrollbar-color: var(--line-2) var(--paper); }
+  body.theme-Engineering-ledger { accent-color: var(--accent-fill-line); caret-color: var(--accent); }
+
+  /* ---------- part 2: stock Redmine surfaces ---------- */
+
+  /* rules and headings */
+  body.theme-Engineering-ledger hr,
+  body.theme-Engineering-ledger #sidebar hr { background: var(--line); }
+  body.theme-Engineering-ledger h4 { border-bottom-color: var(--line); }
+  body.theme-Engineering-ledger blockquote { border-left-color: var(--line-2); color: var(--text-2); }
+  body.theme-Engineering-ledger .box,
+  body.theme-Engineering-ledger .mypage-box { color: var(--text-2); border-color: var(--line); }
+  body.theme-Engineering-ledger .block-receiver { border-color: transparent; }
+  body.theme-Engineering-ledger.dragging .block-receiver,
+  body.theme-Engineering-ledger .dragging .block-receiver { border-color: var(--line-2); }
+  body.theme-Engineering-ledger div.modal { background: var(--card); }
+
+  /* icons: Redmine 6 strokes its SVG icons in near-black */
+  :where(body.theme-Engineering-ledger) svg.icon-svg { stroke: var(--icon); }
+  :where(body.theme-Engineering-ledger) svg.icon-svg-filled { fill: var(--icon); }
+  body.theme-Engineering-ledger a.icon .icon-svg,
+  body.theme-Engineering-ledger a.icon-only .icon-svg,
+  body.theme-Engineering-ledger span.icon-actions .icon-svg { stroke: var(--accent); }
+  body.theme-Engineering-ledger a.icon:hover .icon-svg,
+  body.theme-Engineering-ledger a.icon-only:hover .icon-svg,
+  body.theme-Engineering-ledger span.icon-actions:hover .icon-svg { stroke: var(--accent-d); }
+  body.theme-Engineering-ledger a.icon .icon-svg-filled,
+  body.theme-Engineering-ledger a.icon-only .icon-svg-filled { stroke: none; fill: var(--accent); }
+  body.theme-Engineering-ledger a.icon:hover .icon-svg-filled,
+  body.theme-Engineering-ledger a.icon-only:hover .icon-svg-filled { fill: var(--accent-d); }
+  body.theme-Engineering-ledger svg.icon-ok { stroke: var(--ok); }
+  body.theme-Engineering-ledger #sidebar-switch-button svg { stroke: var(--muted); }
+  body.theme-Engineering-ledger #sidebar-switch-button:hover { background-color: var(--surface-2); }
+
+  /* flash, errors, conflicts, "no data" */
+  body.theme-Engineering-ledger div.flash.notice > svg.icon-svg { stroke: var(--ok); }
+  body.theme-Engineering-ledger div.flash.error > svg.icon-svg { stroke: var(--danger); }
+  body.theme-Engineering-ledger div.flash.warning > svg.icon-svg { stroke: var(--warm-d); }
+  body.theme-Engineering-ledger #errorExplanation {
+    background-color: var(--danger-tint); border-color: var(--danger-line); color: var(--danger-text);
+  }
+  body.theme-Engineering-ledger #errorExplanation svg.icon-svg { stroke: var(--danger); }
+  body.theme-Engineering-ledger .conflict,
+  body.theme-Engineering-ledger .nodata,
+  body.theme-Engineering-ledger .warning {
+    background-color: var(--warm-tint); border-color: var(--warm-line); color: var(--warm-d);
+  }
+  body.theme-Engineering-ledger .conflict svg.icon-svg { stroke: var(--warm-d); }
+  body.theme-Engineering-ledger .markdown-alert-tip .markdown-alert-title { color: #69db7c; }
+  body.theme-Engineering-ledger .markdown-alert-tip .markdown-alert-title svg { stroke: #69db7c; }
+  body.theme-Engineering-ledger .markdown-alert-important .markdown-alert-title { color: #da77f2; }
+  body.theme-Engineering-ledger .markdown-alert-important .markdown-alert-title svg { stroke: #da77f2; }
+  body.theme-Engineering-ledger .markdown-alert-caution .markdown-alert-title { color: #ffd43b; }
+  body.theme-Engineering-ledger .markdown-alert-caution .markdown-alert-title svg { stroke: #ffd43b; }
+  body.theme-Engineering-ledger .markdown-alert-warning .markdown-alert-title { color: #ffa94d; }
+  body.theme-Engineering-ledger .markdown-alert-warning .markdown-alert-title svg { stroke: #ffa94d; }
+  body.theme-Engineering-ledger .markdown-alert-note .markdown-alert-title { color: #91a7ff; }
+  body.theme-Engineering-ledger .markdown-alert-note .markdown-alert-title svg { stroke: #91a7ff; }
+  body.theme-Engineering-ledger #ajax-indicator {
+    background-color: var(--raised); border-color: var(--line-2); color: var(--text); opacity: .9;
+  }
+
+  /* links and highlights */
+  body.theme-Engineering-ledger a.user.user-mention { background-color: var(--accent-tint); }
+  body.theme-Engineering-ledger div.wiki a.new { color: var(--danger); }
+  /* Redmine's dark reds (#c22, #b00, #f00) are too faint on the dark surfaces */
+  body.theme-Engineering-ledger table.list tr.overdue:not(.context-menu-selection) td.due_date,
+  body.theme-Engineering-ledger div.issue.overdue .due-date .value,
+  body.theme-Engineering-ledger span.required,
+  body.theme-Engineering-ledger .version-overdue a,
+  body.theme-Engineering-ledger .issue-overdue a,
+  body.theme-Engineering-ledger .project-overdue a { color: var(--danger); }
+  body.theme-Engineering-ledger .decoration-red,
+  body.theme-Engineering-ledger a.decoration-red { color: var(--danger) !important; }
+  body.theme-Engineering-ledger .icon-error svg.icon-svg { stroke: var(--danger); }
+  body.theme-Engineering-ledger .highlight { background-color: rgba(250,212,60,.26); color: inherit; }
+  body.theme-Engineering-ledger .highlight.token-1 { background-color: rgba(255,120,110,.28); }
+  body.theme-Engineering-ledger .highlight.token-2 { background-color: rgba(120,210,120,.24); }
+  body.theme-Engineering-ledger .highlight.token-3 { background-color: rgba(140,150,255,.30); }
+  body.theme-Engineering-ledger div.wiki a:target + h1,
+  body.theme-Engineering-ledger div.wiki a:target + h2,
+  body.theme-Engineering-ledger div.wiki a:target + h3,
+  body.theme-Engineering-ledger div.wiki a:target + h4,
+  body.theme-Engineering-ledger div.wiki a:target + h5,
+  body.theme-Engineering-ledger div.wiki a:target + h6,
+  body.theme-Engineering-ledger .journals div:target h4.journal-header { background-color: var(--accent-tint); }
+
+  /* the "+" new-object menu under the main menu */
+  body.theme-Engineering-ledger #main-menu .menu-children {
+    background-color: var(--ink-soft); border-color: var(--ink-line);
+  }
+
+  /* dropdowns: project jump, contextual "…" menus */
+  body.theme-Engineering-ledger .drdn-content {
+    background-color: var(--raised); border-color: var(--line-2); color: var(--text-2);
+    box-shadow: var(--shadow-md);
+  }
+  body.theme-Engineering-ledger div + .drdn-items { border-top-color: var(--line-2); }
+  body.theme-Engineering-ledger .drdn-items > * { border-color: transparent; }
+  body.theme-Engineering-ledger .drdn-items > span { color: var(--faint); }
+  body.theme-Engineering-ledger .contextual .drdn-items > a:hover,
+  body.theme-Engineering-ledger .journal-actions .drdn-items > a:hover {
+    color: var(--accent-d); border-color: var(--accent-line); background-color: var(--accent-tint);
+  }
+  /* desktop only: below 900px Redmine turns the jump box into the
+     borderless header title, which needs no field styling */
+  @media (min-width: 900px) {
+    body.theme-Engineering-ledger #project-jump .drdn-trigger {
+      background-color: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.14);
+      color: #eceef1;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23aeb3bc' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 10px 7px;
+      background-position: right 7px center;
+    }
+  }
+  body.theme-Engineering-ledger #project-jump .drdn-items > * { color: var(--text-2) !important; }
+  body.theme-Engineering-ledger #project-jump .drdn-items > a:hover {
+    background-color: var(--accent-fill); color: var(--on-accent) !important;
+  }
+
+  /* form controls the light theme left to Redmine */
+  body.theme-Engineering-ledger select {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%2376c7d0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  }
+  body.theme-Engineering-ledger select[multiple] { background-image: none; }
+  /* inputs the light theme leaves to Redmine (date, time, url, search…);
+     the theme's own typed rules are more specific and still win */
+  body.theme-Engineering-ledger input,
+  body.theme-Engineering-ledger textarea { background-color: var(--field); color: var(--text); border-color: var(--line-2); }
+  body.theme-Engineering-ledger input[type="file"] { background-color: transparent; }
+  body.theme-Engineering-ledger input:disabled,
+  body.theme-Engineering-ledger select:disabled,
+  body.theme-Engineering-ledger textarea:disabled { background-color: var(--surface-2); color: var(--faint); }
+  body.theme-Engineering-ledger .check_box_group { background: var(--field); border-color: var(--line-2); }
+  body.theme-Engineering-ledger .attachments_fields input.filename,
+  body.theme-Engineering-ledger #existing-attachments .filename { color: var(--text-2); }
+  body.theme-Engineering-ledger div.fileover,
+  body.theme-Engineering-ledger p.custom-field-filedroplistner.fileover { background-color: var(--accent-tint); }
+  body.theme-Engineering-ledger div.thumbnail { background: var(--card); border-color: var(--line); }
+  body.theme-Engineering-ledger .objects-selection > div,
+  body.theme-Engineering-ledger #user_group_ids { column-rule-color: var(--line); }
+  body.theme-Engineering-ledger .sample-data,
+  body.theme-Engineering-ledger .sample-data td { background-color: var(--card); border-color: var(--line-2); }
+  body.theme-Engineering-ledger #progress-label { color: var(--text); text-shadow: none; }
+
+  /* tables */
+  body.theme-Engineering-ledger table.list tbody th { background-color: var(--thead); }
+  body.theme-Engineering-ledger table.list:not(.odd-even) tbody tr:nth-child(odd) { background-color: var(--card); }
+  body.theme-Engineering-ledger table.list:not(.odd-even) tbody tr:nth-child(even) { background-color: var(--surface-2); }
+  body.theme-Engineering-ledger table.list:not(.odd-even) tbody tr:nth-child(n):hover { background-color: var(--accent-tint); }
+  body.theme-Engineering-ledger .odd { background-color: var(--card); }
+  body.theme-Engineering-ledger .even { background-color: var(--surface-2); }
+  body.theme-Engineering-ledger .odd:hover,
+  body.theme-Engineering-ledger .even:hover { background-color: var(--accent-tint); }
+  body.theme-Engineering-ledger tr.group td { background-color: var(--card); border-bottom-color: var(--line-2); }
+  body.theme-Engineering-ledger tr.group span.totals .value { color: var(--text-2); }
+  body.theme-Engineering-ledger table.issues td.block_column { color: var(--muted); }
+  body.theme-Engineering-ledger tr.changeset td.revision_graph { background-color: transparent; }
+  body.theme-Engineering-ledger table.issue-report tr.total,
+  body.theme-Engineering-ledger table.issue-report-detailed tr.total { border-top-color: var(--line-2); }
+  body.theme-Engineering-ledger table#time-report tbody tr.total { background-color: var(--thead); border-top-color: var(--line-2); }
+  body.theme-Engineering-ledger table#time-report tbody tr.subtotal td.hours { color: var(--muted); }
+  body.theme-Engineering-ledger table.transitions td.enabled { background: var(--ok-tint); }
+  body.theme-Engineering-ledger table.fields_permissions td.readonly { background: var(--surface-2); }
+  body.theme-Engineering-ledger table.fields_permissions td.required { background: var(--danger-tint); }
+  body.theme-Engineering-ledger tr.ui-sortable-helper { border-color: var(--line-2); }
+
+  /* pagination */
+  body.theme-Engineering-ledger .pagination ul.pages li { border-color: var(--line-2); }
+  body.theme-Engineering-ledger .pagination ul.pages li.page:hover { background-color: var(--surface-2); }
+  body.theme-Engineering-ledger .pagination ul.pages li.current {
+    background-color: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent);
+  }
+
+  /* issue page */
+  body.theme-Engineering-ledger div.issue { background-color: var(--panel); border-color: var(--line); }
+  body.theme-Engineering-ledger div#sticky-issue-header {
+    background-color: var(--card); border-bottom-color: var(--line); box-shadow: var(--shadow-md);
+  }
+  body.theme-Engineering-ledger div#issue-changesets { background: transparent; }
+  body.theme-Engineering-ledger div#issue-changesets div.changeset { border-bottom-color: var(--line); }
+  body.theme-Engineering-ledger div.avatar-with-child > .avatar:nth-child(2) { border-color: var(--card); }
+  body.theme-Engineering-ledger .journals h4.journal-header { background-color: var(--surface-2); }
+  body.theme-Engineering-ledger .journals h4.journal-header .update-info,
+  body.theme-Engineering-ledger .journals .journal-meta .journal-link { color: var(--muted); }
+  body.theme-Engineering-ledger .journals .journal-details,
+  body.theme-Engineering-ledger ul.revision-info { color: var(--muted); }
+  body.theme-Engineering-ledger .journals .journal-details a,
+  body.theme-Engineering-ledger ul.revision-info a { color: var(--accent); }
+
+  /* activity, roadmap, wiki meta */
+  body.theme-Engineering-ledger div#activity h3 { background-color: var(--surface-2); }
+  body.theme-Engineering-ledger div#activity dt { border-top-color: var(--line); }
+  body.theme-Engineering-ledger div#activity dt .time { color: var(--muted); }
+  body.theme-Engineering-ledger div#activity dd span.description,
+  body.theme-Engineering-ledger #search-results dd span.description { color: var(--text-2); }
+  body.theme-Engineering-ledger div#version-summary { background-color: transparent; }
+  body.theme-Engineering-ledger p.progress-info,
+  body.theme-Engineering-ledger ul.properties,
+  body.theme-Engineering-ledger .wiki-update-info,
+  body.theme-Engineering-ledger p.other-formats { color: var(--muted); }
+  body.theme-Engineering-ledger #projects-index ul.projects li.root { border-color: var(--line); }
+  body.theme-Engineering-ledger #projects-index li.root ul.projects { border-left-color: var(--line-2); }
+
+  /* tabs (settings, history, editor Edit/Preview) */
+  body.theme-Engineering-ledger #content .tabs ul { border-bottom-color: var(--line); }
+  body.theme-Engineering-ledger #content .tabs ul li a {
+    border-color: var(--line); color: var(--muted); background-color: transparent;
+  }
+  body.theme-Engineering-ledger #content .tabs ul li a:hover { color: var(--text-2); }
+  body.theme-Engineering-ledger #content .tabs ul li a.selected,
+  body.theme-Engineering-ledger #content .tabs ul li a.selected:hover {
+    background-color: var(--card); border-color: var(--line); border-bottom-color: var(--card);
+    color: var(--heading); box-shadow: none;
+  }
+  body.theme-Engineering-ledger div.tabs-buttons { background: var(--card); border-bottom-color: var(--line); }
+  body.theme-Engineering-ledger button.tab-left,
+  body.theme-Engineering-ledger button.tab-right { background-color: var(--button); border-color: var(--line-2); }
+  body.theme-Engineering-ledger button.tab-left:hover,
+  body.theme-Engineering-ledger button.tab-right:hover { background-color: var(--button-hover); }
+  body.theme-Engineering-ledger button.tab-left.disabled,
+  body.theme-Engineering-ledger button.tab-right.disabled { background-color: var(--surface-2); opacity: .5; }
+
+  /* rich-text editor: the toolbar icons are dark SVG images, so draw
+     each one again on a pseudo-element and invert only that copy */
+  body.theme-Engineering-ledger .jstElements button { position: relative; background-size: 0 0; }
+  body.theme-Engineering-ledger .jstElements button::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: inherit; background-repeat: no-repeat; background-position: 50% 50%;
+    filter: invert(.88);
+  }
+  body.theme-Engineering-ledger .jstb_pre::before { color: var(--text); }
+  body.theme-Engineering-ledger .wiki-preview { background-color: var(--card); border-color: var(--line-2); }
+  body.theme-Engineering-ledger .table-generator td { background-color: var(--raised); border-color: var(--line-2); }
+  body.theme-Engineering-ledger .table-generator td.selected-cell,
+  body.theme-Engineering-ledger .table-generator td:hover { background-color: var(--accent-fill); }
+
+  /* wiki content */
+  body.theme-Engineering-ledger div.wiki table,
+  body.theme-Engineering-ledger div.wiki td,
+  body.theme-Engineering-ledger div.wiki th { border-color: var(--line-2); }
+  body.theme-Engineering-ledger div.wiki .wiki-class-noborder,
+  body.theme-Engineering-ledger div.wiki .wiki-class-noborder td,
+  body.theme-Engineering-ledger div.wiki .wiki-class-noborder th { border: 0; }
+  body.theme-Engineering-ledger div.wiki pre {
+    background-color: var(--code-bg); border-color: var(--line); color: var(--text);
+  }
+  body.theme-Engineering-ledger div.wiki *:not(pre) > code,
+  body.theme-Engineering-ledger div.wiki > code { background: rgba(232,226,214,.08); }
+  body.theme-Engineering-ledger div.pre-wrapper a.copy-pre-content-link {
+    background: var(--raised); border-color: var(--line-2);
+  }
+  body.theme-Engineering-ledger div.wiki ul.toc { background-color: var(--panel); border-color: var(--line); }
+  body.theme-Engineering-ledger div.wiki ul.toc > li:first-child { color: var(--muted); }
+  body.theme-Engineering-ledger div.wiki ul.toc a { color: var(--text-2); }
+  body.theme-Engineering-ledger div.wiki ul.toc a:hover { color: var(--accent-d); }
+  body.theme-Engineering-ledger h1:hover a.wiki-anchor,
+  body.theme-Engineering-ledger h2:hover a.wiki-anchor,
+  body.theme-Engineering-ledger h3:hover a.wiki-anchor,
+  body.theme-Engineering-ledger h4:hover a.wiki-anchor,
+  body.theme-Engineering-ledger h5:hover a.wiki-anchor,
+  body.theme-Engineering-ledger h6:hover a.wiki-anchor { color: var(--faint); }
+
+  /* diffs */
+  body.theme-Engineering-ledger .diff_out { background: rgba(232,121,108,.16); }
+  body.theme-Engineering-ledger .diff_out span { background: rgba(232,121,108,.36); }
+  body.theme-Engineering-ledger .diff_in { background: rgba(132,196,133,.14); }
+  body.theme-Engineering-ledger .diff_in span { background: rgba(132,196,133,.32); }
+  body.theme-Engineering-ledger .text-diff { background-color: var(--panel); color: var(--text-2); border-color: var(--line); }
+
+  /* repository browser */
+  body.theme-Engineering-ledger table.filecontent { background-color: var(--code-bg); border-color: var(--line); }
+  body.theme-Engineering-ledger table.filecontent th { background-color: var(--thead); border-color: var(--line); }
+  body.theme-Engineering-ledger table.filecontent th.filename { background-color: var(--thead); }
+  body.theme-Engineering-ledger table.filecontent td { border-color: var(--line); }
+  body.theme-Engineering-ledger table.filecontent tr.spacing td { background: var(--surface-2); }
+  body.theme-Engineering-ledger table.filecontent tr:target th.line-num { background-color: var(--accent-tint); color: var(--text-2); }
+  body.theme-Engineering-ledger table.filecontent tr:target td.line-code { background-color: var(--accent-tint); }
+  body.theme-Engineering-ledger table.annotate tr.bloc-change { border-top-color: var(--line); }
+  body.theme-Engineering-ledger table.annotate td.line-code { background-color: var(--code-bg); }
+
+  /* syntax highlighting (Rouge): a ledger palette tuned for the dark code surface */
+  body.theme-Engineering-ledger .syntaxhl { background: transparent; color: var(--text); }
+  body.theme-Engineering-ledger .syntaxhl .hll { background-color: rgba(250,212,60,.12); }
+  body.theme-Engineering-ledger .syntaxhl .c,
+  body.theme-Engineering-ledger .syntaxhl .ch,
+  body.theme-Engineering-ledger .syntaxhl .cm,
+  body.theme-Engineering-ledger .syntaxhl .cpf,
+  body.theme-Engineering-ledger .syntaxhl .c1,
+  body.theme-Engineering-ledger .syntaxhl .go { color: #8f8b82; }
+  body.theme-Engineering-ledger .syntaxhl .cp { color: #8fb3c9; }
+  body.theme-Engineering-ledger .syntaxhl .cs { color: #ff9a8e; }
+  body.theme-Engineering-ledger .syntaxhl .err { color: #ff9a8e; background-color: rgba(232,121,108,.18); }
+  body.theme-Engineering-ledger .syntaxhl .k,
+  body.theme-Engineering-ledger .syntaxhl .kc,
+  body.theme-Engineering-ledger .syntaxhl .kd,
+  body.theme-Engineering-ledger .syntaxhl .kn,
+  body.theme-Engineering-ledger .syntaxhl .kr { color: #6fcbd4; }
+  body.theme-Engineering-ledger .syntaxhl .kp { color: #8fb8e8; }
+  body.theme-Engineering-ledger .syntaxhl .kt { color: #a9adf3; }
+  body.theme-Engineering-ledger .syntaxhl .o { color: var(--text-2); }
+  body.theme-Engineering-ledger .syntaxhl .ow { color: var(--heading); }
+  body.theme-Engineering-ledger .syntaxhl .gd,
+  body.theme-Engineering-ledger .syntaxhl .gr { color: #ff9a8e; }
+  body.theme-Engineering-ledger .syntaxhl .gi { color: #8fd694; }
+  body.theme-Engineering-ledger .syntaxhl .gh,
+  body.theme-Engineering-ledger .syntaxhl .gt { color: #8fb8e8; }
+  body.theme-Engineering-ledger .syntaxhl .gu { color: #d6a2f0; }
+  body.theme-Engineering-ledger .syntaxhl .gp { color: #f0a06a; }
+  body.theme-Engineering-ledger .syntaxhl .m,
+  body.theme-Engineering-ledger .syntaxhl .mb,
+  body.theme-Engineering-ledger .syntaxhl .mf,
+  body.theme-Engineering-ledger .syntaxhl .mi,
+  body.theme-Engineering-ledger .syntaxhl .mo,
+  body.theme-Engineering-ledger .syntaxhl .il { color: #c9a8f5; }
+  body.theme-Engineering-ledger .syntaxhl .mh { color: #8fc6e0; }
+  body.theme-Engineering-ledger .syntaxhl .s,
+  body.theme-Engineering-ledger .syntaxhl .sa,
+  body.theme-Engineering-ledger .syntaxhl .sb,
+  body.theme-Engineering-ledger .syntaxhl .dl,
+  body.theme-Engineering-ledger .syntaxhl .s2,
+  body.theme-Engineering-ledger .syntaxhl .sh,
+  body.theme-Engineering-ledger .syntaxhl .s1 { color: #eeb58c; background-color: transparent; }
+  body.theme-Engineering-ledger .syntaxhl .se { color: #e6c49a; background-color: transparent; }
+  body.theme-Engineering-ledger .syntaxhl .si { background-color: rgba(232,226,214,.07); }
+  body.theme-Engineering-ledger .syntaxhl .sx { color: #f29a6a; background-color: transparent; }
+  body.theme-Engineering-ledger .syntaxhl .sr { color: #e8a6d8; background-color: transparent; }
+  body.theme-Engineering-ledger .syntaxhl .ss { color: #e8bf72; }
+  body.theme-Engineering-ledger .syntaxhl .sc { color: #8fb8e8; }
+  body.theme-Engineering-ledger .syntaxhl .sd { color: #f0a088; }
+  body.theme-Engineering-ledger .syntaxhl .na { color: #8fb8e8; }
+  body.theme-Engineering-ledger .syntaxhl .nb,
+  body.theme-Engineering-ledger .syntaxhl .bp,
+  body.theme-Engineering-ledger .syntaxhl .nt { color: #8fd694; }
+  body.theme-Engineering-ledger .syntaxhl .nc { color: #f08fbd; }
+  body.theme-Engineering-ledger .syntaxhl .no { color: #8fc6e0; }
+  body.theme-Engineering-ledger .syntaxhl .nd { color: var(--text-2); }
+  body.theme-Engineering-ledger .syntaxhl .ni { color: #fbbcb3; }
+  body.theme-Engineering-ledger .syntaxhl .ne { color: #ff9a8e; }
+  body.theme-Engineering-ledger .syntaxhl .nf,
+  body.theme-Engineering-ledger .syntaxhl .fm { color: #84bdf2; }
+  body.theme-Engineering-ledger .syntaxhl .nl { color: #e8c86e; }
+  body.theme-Engineering-ledger .syntaxhl .nn { color: #6fcbd4; }
+  body.theme-Engineering-ledger .syntaxhl .nv,
+  body.theme-Engineering-ledger .syntaxhl .vm { color: #e2b487; }
+  body.theme-Engineering-ledger .syntaxhl .vc { color: #8fb3c9; }
+  body.theme-Engineering-ledger .syntaxhl .vg { color: #f0aa5e; }
+  body.theme-Engineering-ledger .syntaxhl .vi { color: #a9adf3; }
+  body.theme-Engineering-ledger .syntaxhl .w { color: #5f5b55; }
+
+  /* calendar */
+  body.theme-Engineering-ledger ul.cal { border-color: var(--line); box-shadow: none; }
+  body.theme-Engineering-ledger .cal .calhead,
+  body.theme-Engineering-ledger .cal .week-number { background-color: var(--thead); border-color: var(--line); color: var(--text-2); }
+  body.theme-Engineering-ledger .cal .calbody { border-color: var(--line); box-shadow: none; }
+  body.theme-Engineering-ledger .cal .calbody.this-month { background-color: var(--card); }
+  body.theme-Engineering-ledger .cal .calbody.other-month { background-color: var(--paper); }
+  body.theme-Engineering-ledger .cal .calbody.other-month p.day-num { color: var(--faint); }
+  body.theme-Engineering-ledger .cal .calbody.nwday:not(.other-month) { background-color: var(--panel); }
+  body.theme-Engineering-ledger .cal .calbody.today { background: var(--warm-tint); }
+
+  /* hover cards on calendar and gantt entries */
+  body.theme-Engineering-ledger .tooltip:hover { color: var(--heading); }
+  body.theme-Engineering-ledger .tooltip span.tip a { color: var(--accent) !important; }
+  body.theme-Engineering-ledger div.tooltip:hover span.tip {
+    background-color: var(--raised); border-color: var(--line-2); color: var(--text-2);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* gantt */
+  body.theme-Engineering-ledger .gantt_hdr,
+  body.theme-Engineering-ledger #gantt_area .gantt_hdr,
+  body.theme-Engineering-ledger .last_gantt_selected_column .gantt_hdr { border-color: var(--line-2); }
+  body.theme-Engineering-ledger .gantt_hdr.nwday { background-color: var(--panel); color: var(--faint); }
+  body.theme-Engineering-ledger .gantt_subjects div.issue-subject:hover { background-color: var(--accent-tint); }
+  body.theme-Engineering-ledger .version.task_todo,
+  body.theme-Engineering-ledger .project.task_todo { background-color: var(--muted); border-color: var(--muted); }
+  body.theme-Engineering-ledger div#gantt_area .context-menu-selection a { color: var(--accent) !important; }
+
+  /* right-click context menu */
+  body.theme-Engineering-ledger #context-menu ul {
+    background: var(--raised); border-color: var(--line-2); box-shadow: var(--shadow-md);
+  }
+  body.theme-Engineering-ledger #context-menu li { border-color: transparent; }
+  body.theme-Engineering-ledger #context-menu li:hover { border-color: var(--accent-line); background-color: var(--accent-tint); }
+  body.theme-Engineering-ledger #context-menu a:hover { color: var(--accent-d); }
+  body.theme-Engineering-ledger #context-menu a.disabled,
+  body.theme-Engineering-ledger #context-menu a.disabled:hover { color: var(--faint); }
+
+  /* jQuery UI: dialogs, autocomplete, buttons */
+  body.theme-Engineering-ledger .ui-widget-content {
+    background: var(--raised); color: var(--text); border-color: var(--line-2);
+  }
+  body.theme-Engineering-ledger .ui-widget.ui-widget-content { border-color: var(--line-2); }
+  body.theme-Engineering-ledger .ui-widget-content a { color: var(--accent); }
+  body.theme-Engineering-ledger .ui-widget-header {
+    background: var(--thead); color: var(--heading); border-color: var(--line);
+  }
+  body.theme-Engineering-ledger .ui-state-default,
+  body.theme-Engineering-ledger .ui-widget-content .ui-state-default,
+  body.theme-Engineering-ledger .ui-widget-header .ui-state-default,
+  body.theme-Engineering-ledger .ui-button {
+    background: var(--button); color: var(--text); border-color: var(--line-2);
+  }
+  body.theme-Engineering-ledger .ui-state-hover,
+  body.theme-Engineering-ledger .ui-widget-content .ui-state-hover,
+  body.theme-Engineering-ledger .ui-state-focus,
+  body.theme-Engineering-ledger .ui-widget-content .ui-state-focus,
+  body.theme-Engineering-ledger .ui-button:hover,
+  body.theme-Engineering-ledger .ui-button:focus {
+    background: var(--button-hover); color: var(--heading); border-color: var(--line-2);
+  }
+  body.theme-Engineering-ledger .ui-state-active,
+  body.theme-Engineering-ledger .ui-widget-content .ui-state-active,
+  body.theme-Engineering-ledger .ui-widget-header .ui-state-active {
+    background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent);
+  }
+  body.theme-Engineering-ledger .ui-autocomplete,
+  body.theme-Engineering-ledger .ui-menu { border-color: var(--line-2); box-shadow: var(--shadow-md); }
+  body.theme-Engineering-ledger .ui-dialog .ui-dialog-titlebar-close .ui-icon { filter: invert(.85); }
+
+  /* inline @mention / #issue autocomplete */
+  body.theme-Engineering-ledger .tribute-container ul {
+    background-color: var(--raised); border-color: var(--line-2); box-shadow: var(--shadow-md);
+  }
+  body.theme-Engineering-ledger .tribute-container li.highlight { background-color: var(--accent-fill); color: var(--on-accent); }
+}
