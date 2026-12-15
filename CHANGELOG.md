@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0 — 2026-12-14
+
+- Dark mode that follows the operating system setting (`prefers-color-scheme`).
+  The ink chrome stays darkest, the paper becomes warm carbon, cards rise by
+  lightness, petrol lightens for links and stays deep under white text, rust
+  keeps the signature. Printing stays light.
+- Dark mode also covers the stock Redmine parts the light theme leaves alone:
+  icons, dropdowns, context menu, tabs, editor toolbar, wiki code with a dark
+  syntax palette, tables of contents, calendar, gantt, diffs, repository
+  browser, jQuery UI dialogs and autocomplete, and `@mention` suggestions.
+- Light mode is unchanged: its hard-coded colours became tokens with the same
+  values, and the rendered pages are pixel-identical to 1.0.x.
+- Page actions (`#content > .contextual`) sit above the heading, so the
+  heading no longer swallows their clicks.
+
 ## 1.0.0 — 2026-06-01
 
 First public release of the **Engineering Ledger** theme for Redmine 6.

@@ -16,6 +16,8 @@ data-dense screens Redmine is full of.
   query Options panel
 - Responsive-aware: respects Redmine's own mobile breakpoints (no desktop-only
   overrides leaking into the hamburger layout)
+- Dark mode that follows the operating system setting, with no Redmine
+  configuration (see *Dark mode*)
 
 ## Requirements
 
@@ -76,6 +78,21 @@ of `stylesheets/application.css`. Override what you like — e.g. swap the accen
 ```
 
 After editing, re-run `assets:precompile` and restart.
+
+The dark palette lives in the `@media screen and (prefers-color-scheme: dark)`
+block at the end of the same file. It sets the same tokens, so change a colour
+in both places if you want it to differ by mode.
+
+## Dark mode
+
+The theme follows the reader's operating system (or browser) setting through
+`prefers-color-scheme`. There is nothing to switch on in Redmine, and each
+reader gets the mode their own device asks for. Printing always uses the light
+palette.
+
+To keep Redmine light for everybody, delete the dark `@media` block at the end
+of `stylesheets/application.css` and the `color-scheme: light dark;` line in
+`:root`, then re-run `assets:precompile` and restart.
 
 ### Offline / self-hosted fonts
 
