@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 — 2026-12-15
+
+- System / Light / Dark switch in the account bar, left of the account links.
+  System, the default, follows the operating system, also while a page is
+  open. The choice is kept per browser, other open tabs follow at once, and on
+  phones the switch moves into the slide-out menu with the account links.
+- New `javascripts/theme.js`, loaded by Redmine in the page `<head>`. It sets
+  `data-ledger-scheme` on `<html>` before the first paint, so no page flashes
+  in the wrong mode. The dark rules now key on that attribute instead of the
+  `prefers-color-scheme` media query; each selector is scoped with `:where()`,
+  so specificity is unchanged.
+- Rendering is pixel-identical to 1.1.0 in both modes (light also to 1.0.x).
+  Without JavaScript the theme stays light.
+
 ## 1.1.0 — 2026-12-14
 
 - Dark mode that follows the operating system setting (`prefers-color-scheme`).

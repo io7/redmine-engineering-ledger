@@ -16,8 +16,8 @@ data-dense screens Redmine is full of.
   query Options panel
 - Responsive-aware: respects Redmine's own mobile breakpoints (no desktop-only
   overrides leaking into the hamburger layout)
-- Dark mode that follows the operating system setting, with no Redmine
-  configuration (see *Dark mode*)
+- Dark mode with a System / Light / Dark switch in the account bar; System
+  follows the operating system (see *Dark mode*)
 
 ## Requirements
 
@@ -79,20 +79,28 @@ of `stylesheets/application.css`. Override what you like — e.g. swap the accen
 
 After editing, re-run `assets:precompile` and restart.
 
-The dark palette lives in the `@media screen and (prefers-color-scheme: dark)`
-block at the end of the same file. It sets the same tokens, so change a colour
-in both places if you want it to differ by mode.
+The dark palette is the `:root:where([data-ledger-scheme="dark"])` rule at the
+start of the dark block at the end of the same file. It sets the same tokens,
+so a colour you change in `:root` keeps its dark value until you change it
+there too.
 
 ## Dark mode
 
-The theme follows the reader's operating system (or browser) setting through
-`prefers-color-scheme`. There is nothing to switch on in Redmine, and each
-reader gets the mode their own device asks for. Printing always uses the light
-palette.
+Each reader picks **System**, **Light** or **Dark** with the switch to the left
+of the account links (*My account*, *Sign out*). System is the default and
+follows the operating system or browser setting, also when that changes while
+the page is open. The choice is kept in the browser (`localStorage`), so it
+applies to that browser only; other open tabs follow at once. On phones the
+switch sits in the slide-out menu with the account links. Printing always uses
+the light palette.
 
-To keep Redmine light for everybody, delete the dark `@media` block at the end
-of `stylesheets/application.css` and the `color-scheme: light dark;` line in
-`:root`, then re-run `assets:precompile` and restart.
+How it works: Redmine loads `javascripts/theme.js` in the page `<head>`. The
+script sets `data-ledger-scheme="light"` or `"dark"` on `<html>` before the page
+paints, so pages never flash in the wrong mode. The dark rules apply only under
+`data-ledger-scheme="dark"`. Without JavaScript the theme stays light.
+
+To keep Redmine light for everybody, delete `javascripts/theme.js` (the switch
+goes with it), then re-run `assets:precompile` and restart.
 
 ### Offline / self-hosted fonts
 
